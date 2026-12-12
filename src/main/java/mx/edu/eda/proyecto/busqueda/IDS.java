@@ -1,5 +1,7 @@
 package mx.edu.eda.proyecto.busqueda;
 
+import java.util.ArrayList;
+
 import mx.edu.eda.proyecto.modelo.Grafo;
 
 /**
@@ -64,6 +66,46 @@ public class IDS extends BusquedaBase {
      */
     @Override
     public ResultadoBusqueda buscar(Grafo grafo, int origen, int destino) {
-        throw new UnsupportedOperationException("TODO: Aldo Ricoy (Integrante B)");
+        validar(grafo, origen, destino);
+        ResultadoBusqueda total = new ResultadoBusqueda(nombre());
+        long inicio = System.nanoTime();
+        ArrayList<Long> porIteracion = new ArrayList<>();
+        long expandidos = 0;
+        long generados = 0;
+        int fronteraMaxima = 0;
+        total.setEstado(EstadoDLS.CORTE); // si se acaban los límites sin solución
+
+        for (int l = 0; l <= profundidadMaxima; l++) {
+            DLS dls = new DLS(l);
+            if (limiteExpansiones != Long.MAX_VALUE) {
+                dls.setLimiteExpansiones(Math.max(1, limiteExpansiones - expandidos));
+            }
+            ResultadoBusqueda r = dls.buscar(grafo, origen, destino);
+            porIteracion.add(r.getNodosGenerados());
+            expandidos += r.getNodosExpandidos();
+            generados += r.getNodosGenerados();
+            fronteraMaxima = Math.max(fronteraMaxima, r.getFronteraMaxima());
+
+            if (!r.isTerminado()) {
+                total.setTerminado(false);
+                break;
+            }
+            if (r.getEstado() == EstadoDLS.SOLUCION) {
+                total.setEstado(EstadoDLS.SOLUCION);
+                total.fijarCamino(grafo, r.getCamino());
+                break;
+            }
+            if (r.getEstado() == EstadoDLS.FALLO) {
+                total.setEstado(EstadoDLS.FALLO); // subir el límite ya no ayuda
+                break;
+            }
+        }
+
+        total.setGeneradosPorIteracion(porIteracion);
+        total.setNodosExpandidos(expandidos);
+        total.setNodosGenerados(generados);
+        total.setFronteraMaxima(fronteraMaxima);
+        total.setTiempoNs(System.nanoTime() - inicio);
+        return total;
     }
 }
