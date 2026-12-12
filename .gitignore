@@ -1,0 +1,25 @@
+# Maven
+target/
+.mvn/wrapper/maven-wrapper.jar
+
+# IDEs
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# Sistema
+.DS_Store
+*.log
+
+# Python
+__pycache__/
+.venv/
+
+# Especificación del docente (no se redistribuye)
+*.pdf
+
+# Mediciones intermedias de la JVM
+hs_err_pid*
