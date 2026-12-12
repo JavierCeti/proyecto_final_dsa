@@ -1,0 +1,13 @@
+par,rango,id_origen,estacion_origen,id_destino,estacion_destino,nodo_origen,nodo_destino,distancia_recta_m
+1,corta,57,(GDL-055) C. Degollado /C.Prisciliano Sánchez,371,(GDL-237)Av. Ramón Corona / C. Leandro Valle,3573,1946,398.926
+2,corta,27,(GDL-025) C. Reforma / C. González Ortega,34,(GDL-032) C. Degollado / Av. Miguel Hidalgo,4093,654,630.389
+3,corta,37,(GDL-035) C. Mezquitán / Av. Hidalgo,59,(GDL-057) C. Ocampo / C. Prisciliano Sánchez,2283,299,647.103
+4,corta,384,(GDL-252) C. Calpulalpan / C. Independencia,35,(GDL-033) Av. Hidalgo / C. Pedro Loza,3272,2474,667.435
+5,media,172,(GDL-105) C. Pino Suárez / C. Joaquin Angulo,360,(GDL-255) C. Cabañas / C. Industria,2799,939,908.935
+6,media,81,(GDL-079)  C. Donato Guerra /Av. La Paz,62,(GDL-060) C. Madero/ C. Camarena,1671,264,833.884
+7,media,74,(GDL-072) Av. La Paz / C. Camarena,26,(GDL-024) Av.  Federalismo / C. Juan Manuel,4231,1217,985.665
+8,media,34,(GDL-032) C. Degollado / Av. Miguel Hidalgo,37,(GDL-035) C. Mezquitán / Av. Hidalgo,654,2283,874.804
+9,larga,27,(GDL-025) C. Reforma / C. González Ortega,78,(GDL-076) Calz. Revolución / C. San Fernando,4093,624,1176.791
+10,larga,29,(GDL-027) C. Belén / C. San Felipe,75,(GDL-073) Av. La Paz / Av. Federalismo,893,2547,1503.320
+11,larga,28,(GDL-026) C. Pedro Loza / C. Reforma,375,(GDL-264) Federico Medrano / Antonio Rosales,2275,153,1541.403
+12,larga,263,(GDL-190) C. Anahuac / Av. Revolución,38,(GDL-036) C. Marcos Castellanos/ C. Morelos,2480,88,1436.984
