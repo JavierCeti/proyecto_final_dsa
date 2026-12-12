@@ -2,7 +2,10 @@ package mx.edu.eda.proyecto.heuristicas;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.PriorityQueue;
 
+import mx.edu.eda.proyecto.modelo.Arista;
+import mx.edu.eda.proyecto.modelo.EntradaCola;
 import mx.edu.eda.proyecto.modelo.Grafo;
 import mx.edu.eda.proyecto.modelo.Nodo;
 
@@ -80,7 +83,16 @@ public class HeuristicaALT implements Heuristica {
      */
     @Override
     public double estimar(int nodo, int destino) {
-        throw new UnsupportedOperationException("TODO: Aldo Ricoy (Integrante B)");
+        double mejor = 0;
+        for (int i = 0; i < distancias.length; i++) {
+            double dT = distancias[i][destino];
+            double dN = distancias[i][nodo];
+            if (Double.isInfinite(dT) || Double.isInfinite(dN)) {
+                continue; // este landmark no ve a alguno de los dos
+            }
+            mejor = Math.max(mejor, Math.abs(dT - dN));
+        }
+        return mejor;
     }
 
     /**
@@ -108,7 +120,31 @@ public class HeuristicaALT implements Heuristica {
      * @return arreglo de distancias ({@code Double.POSITIVE_INFINITY} si no es alcanzable)
      */
     public static double[] dijkstra(Grafo grafo, int fuente) {
-        throw new UnsupportedOperationException("TODO: Aldo Ricoy (Integrante B)");
+        int n = grafo.numNodos();
+        double[] dist = new double[n];
+        boolean[] cerrado = new boolean[n];
+        for (int i = 0; i < n; i++) {
+            dist[i] = Double.POSITIVE_INFINITY;
+        }
+        dist[fuente] = 0;
+        PriorityQueue<EntradaCola> cola = new PriorityQueue<>();
+        cola.add(new EntradaCola(fuente, 0));
+        while (!cola.isEmpty()) {
+            int u = cola.poll().getNodo();
+            if (cerrado[u]) {
+                continue; // entrada vieja
+            }
+            cerrado[u] = true;
+            for (Arista arista : grafo.vecinos(u)) {
+                int v = arista.getDestino();
+                double nueva = dist[u] + arista.getPeso();
+                if (!cerrado[v] && nueva < dist[v]) {
+                    dist[v] = nueva;
+                    cola.add(new EntradaCola(v, nueva));
+                }
+            }
+        }
+        return dist;
     }
 
     /**
