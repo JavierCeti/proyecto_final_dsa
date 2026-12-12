@@ -1,5 +1,9 @@
 package mx.edu.eda.proyecto.voraces;
 
+import java.util.PriorityQueue;
+
+import mx.edu.eda.proyecto.modelo.Arista;
+import mx.edu.eda.proyecto.modelo.EntradaCola;
 import mx.edu.eda.proyecto.modelo.Grafo;
 
 /**
@@ -46,6 +50,44 @@ public class Prim {
      * @return árbol (o bosque) de expansión mínima; su peso debe ser igual al de Kruskal
      */
     public ResultadoArbol calcular(Grafo grafo) {
-        throw new UnsupportedOperationException("TODO: Aldo Ricoy (Integrante B)");
+        long inicio = System.nanoTime();
+        ResultadoArbol resultado = new ResultadoArbol("Prim");
+        int n = grafo.numNodos();
+        double[] clave = new double[n];
+        int[] padre = new int[n];
+        boolean[] enArbol = new boolean[n];
+        for (int i = 0; i < n; i++) {
+            clave[i] = Double.POSITIVE_INFINITY;
+            padre[i] = -1;
+        }
+        PriorityQueue<EntradaCola> monticulo = new PriorityQueue<>();
+
+        for (int raiz = 0; raiz < n; raiz++) { // reinicio para grafos no conexos
+            if (enArbol[raiz]) {
+                continue;
+            }
+            clave[raiz] = 0;
+            monticulo.add(new EntradaCola(raiz, 0));
+            while (!monticulo.isEmpty()) {
+                int u = monticulo.poll().getNodo();
+                if (enArbol[u]) {
+                    continue; // entrada vieja
+                }
+                enArbol[u] = true;
+                if (padre[u] != -1) {
+                    resultado.agregar(grafo.buscarArista(padre[u], u));
+                }
+                for (Arista arista : grafo.vecinos(u)) {
+                    int v = arista.getDestino();
+                    if (!enArbol[v] && arista.getPeso() < clave[v]) {
+                        clave[v] = arista.getPeso(); // sólo el peso de la arista, no la distancia acumulada
+                        padre[v] = u;
+                        monticulo.add(new EntradaCola(v, arista.getPeso()));
+                    }
+                }
+            }
+        }
+        resultado.setTiempoNs(System.nanoTime() - inicio);
+        return resultado;
     }
 }
