@@ -19,3 +19,15 @@ Cada decisión indica la fecha y su motivo.
 10. **Componentes en el cargador.** Para recortar la red a la componente mayor, `ConstructorEscenarios` usa un recorrido por niveles privado y sencillo. Es infraestructura del cargador y no sustituye al BFS ni al DFS del equipo; las pruebas comparan su conteo con el del DFS.
 11. **Colecciones.** Como en `src/main` sólo se permiten `ArrayList`, `HashMap`, `ArrayDeque` y `PriorityQueue`, los "conjuntos" se representan con `HashMap<..., Boolean>` o con arreglos `boolean[]`.
 12. **Entorno de esta máquina:** `java` es el JRE 21 y `javac` es del JDK 17. Se compila con `JAVA_HOME=/usr/lib/jvm/java-17-openjdk-amd64`. No es un cambio del proyecto.
+
+## 2026-12-11. Fases 2 a 4
+
+13. **Pruebas como especificación sin romper el build.** Mientras un algoritmo lance `UnsupportedOperationException("TODO …")`, sus pruebas se marcan como *omitidas* (`Assumptions.abort`, en `Pendiente.java`) y no como fallidas. Así `mvn verify` pasa en todas las fases, y cada prueba se activa sola cuando se implementa el método. Las pruebas se validaron contra implementaciones de referencia que **no** están en el repositorio.
+14. **Definiciones de métricas** (Javadoc de `ResultadoBusqueda`): *expandido* = nodo cuyos vecinos se recorren; *generado* = origen más cada sucesor que entra a la frontera; *frontera máxima* = tamaño máximo de la cola, pila o lista abierta, o profundidad máxima de la recursión.
+15. **DLS con `mejorProfundidad[]`.** El control de estados repetidos de DLS reentra a un nodo sólo si ahora se llega con menos profundidad. Con un `visitado[]` simple, DLS pierde soluciones (prueba `dlsNoPierdeSolucionesPorEstadosRepetidos`). CORTE sigue la definición de Russell y Norvig: algún nodo que no es meta quedó en profundidad L.
+16. **Prim reinicia en grafos desconectados**, para devolver el mismo bosque mínimo que Kruskal.
+17. **Landmarks de ALT:** 8, elegidos geométricamente (el nodo más lejano del centro en cada uno de 8 sectores angulares), sin depender de Dijkstra.
+18. **Pares de experimentos:** 12 (4 por rango). Los rangos son terciles de la distancia en línea recta entre todas las parejas de las 47 estaciones del escenario A con nodos ancla distintos. La semilla es 2026 y el resultado queda en `resultados/pares.csv`.
+19. **Límite de DLS e IDS en los experimentos:** DLS se corre con L = d (la profundidad que da BFS, debe dar SOLUCION) y con L = d − 1 (debe dar CORTE). IDS, con profundidad máxima 3d. DFS, DLS e IDS tienen un límite configurable de 2,000,000 nodos expandidos (`--limite`); si lo rebasan, se registran como "no terminó" y no se repiten.
+20. **Pila grande:** `App` y `Experimento` corren en un hilo con pila de 512 MB (`new Thread(null, r, nombre, tamaño)`), para que el DFS recursivo no se desborde en el escenario A. Surefire usa `-Xss64m`.
+21. **Memoria:** se reporta la frontera máxima y los nodos generados (medida exacta), y además la diferencia de `Runtime.totalMemory() − freeMemory()` antes y después de una corrida, tras `System.gc()`. Esta última es **aproximada** (el GC puede correr en medio, y otros hilos asignan memoria) y puede salir 0.
