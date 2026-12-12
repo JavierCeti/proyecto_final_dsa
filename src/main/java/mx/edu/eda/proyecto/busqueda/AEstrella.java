@@ -1,6 +1,10 @@
 package mx.edu.eda.proyecto.busqueda;
 
+import java.util.PriorityQueue;
+
 import mx.edu.eda.proyecto.heuristicas.Heuristica;
+import mx.edu.eda.proyecto.modelo.Arista;
+import mx.edu.eda.proyecto.modelo.EntradaCola;
 import mx.edu.eda.proyecto.modelo.Grafo;
 
 /**
@@ -69,6 +73,64 @@ public class AEstrella extends BusquedaBase {
      */
     @Override
     public ResultadoBusqueda buscar(Grafo grafo, int origen, int destino) {
-        throw new UnsupportedOperationException("TODO: Javier Reynoso (Integrante A)");
+        validar(grafo, origen, destino);
+        ResultadoBusqueda resultado = new ResultadoBusqueda(nombre());
+        long inicio = System.nanoTime();
+
+        int n = grafo.numNodos();
+        double[] g = new double[n];
+        int[] padre = new int[n];
+        boolean[] cerrado = new boolean[n];
+        for (int i = 0; i < n; i++) {
+            g[i] = Double.POSITIVE_INFINITY;
+            padre[i] = -1;
+        }
+        g[origen] = 0;
+        PriorityQueue<EntradaCola> abierta = new PriorityQueue<>();
+        abierta.add(new EntradaCola(origen, heuristica.estimar(origen, destino)));
+        long generados = 1;
+        long expandidos = 0;
+        int fronteraMaxima = 0;
+        boolean llego = false;
+
+        while (!abierta.isEmpty()) {
+            fronteraMaxima = Math.max(fronteraMaxima, abierta.size());
+            int u = abierta.poll().getNodo();
+            if (cerrado[u]) {
+                continue; // entrada vieja (borrado perezoso)
+            }
+            if (u == destino) {
+                llego = true; // prueba de meta al SACAR
+                break;
+            }
+            cerrado[u] = true;
+            expandidos++;
+            if (excedeLimite(expandidos)) {
+                resultado.setTerminado(false);
+                break;
+            }
+            for (Arista arista : grafo.vecinos(u)) {
+                int v = arista.getDestino();
+                if (cerrado[v]) {
+                    continue;
+                }
+                double nuevoG = g[u] + arista.getPeso();
+                if (nuevoG < g[v]) {
+                    g[v] = nuevoG;
+                    padre[v] = u;
+                    abierta.add(new EntradaCola(v, nuevoG + heuristica.estimar(v, destino)));
+                    generados++;
+                }
+            }
+        }
+
+        if (llego) {
+            resultado.fijarCamino(grafo, BFS.reconstruir(padre, destino));
+        }
+        resultado.setNodosExpandidos(expandidos);
+        resultado.setNodosGenerados(generados);
+        resultado.setFronteraMaxima(fronteraMaxima);
+        resultado.setTiempoNs(System.nanoTime() - inicio);
+        return resultado;
     }
 }
