@@ -1,0 +1,14 @@
+[out:json][timeout:180];
+// Red vial transitable en bicicleta del Centro de Guadalajara.
+// bbox literal (sur, oeste, norte, este): 20.667,-103.358,20.683,-103.338
+// Se excluyen vías no transitables en bici (motorway, motorway_link),
+// vías que aún no existen (construction, proposed, abandoned) y elementos
+// que no son vías (platform, bus_stop, elevator, corridor, services,
+// rest_area, raceway). También se excluyen las footway con bicycle=no.
+(
+  way["highway"]["highway"!~"^(motorway|motorway_link|construction|proposed|abandoned|platform|bus_stop|elevator|corridor|services|rest_area|raceway)$"](20.667,-103.358,20.683,-103.338);
+  - way["highway"="footway"]["bicycle"="no"](20.667,-103.358,20.683,-103.338);
+);
+out body;
+>;
+out skel qt;
