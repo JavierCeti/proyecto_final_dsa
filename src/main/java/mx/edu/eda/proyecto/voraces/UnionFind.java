@@ -30,7 +30,11 @@ public class UnionFind {
     public UnionFind(int n) {
         this.padre = new int[n];
         this.rango = new int[n];
-        throw new UnsupportedOperationException("TODO: Javier Reynoso (Integrante A)");
+        for (int i = 0; i < n; i++) {
+            padre[i] = i; // cada elemento es su propia raíz
+            rango[i] = 0;
+        }
+        this.numConjuntos = n;
     }
 
     /**
@@ -47,7 +51,10 @@ public class UnionFind {
      * @return raíz de su conjunto
      */
     public int encontrar(int x) {
-        throw new UnsupportedOperationException("TODO: Javier Reynoso (Integrante A)");
+        if (padre[x] != x) {
+            padre[x] = encontrar(padre[x]); // compresión de caminos
+        }
+        return padre[x];
     }
 
     /**
@@ -68,7 +75,22 @@ public class UnionFind {
      * @return {@code true} si estaban en conjuntos distintos y se unieron
      */
     public boolean unir(int a, int b) {
-        throw new UnsupportedOperationException("TODO: Javier Reynoso (Integrante A)");
+        int raizA = encontrar(a);
+        int raizB = encontrar(b);
+        if (raizA == raizB) {
+            return false; // ya estaban juntos: la arista formaría un ciclo
+        }
+        // unión por rango: el árbol más bajo cuelga del más alto
+        if (rango[raizA] < rango[raizB]) {
+            padre[raizA] = raizB;
+        } else if (rango[raizA] > rango[raizB]) {
+            padre[raizB] = raizA;
+        } else {
+            padre[raizB] = raizA;
+            rango[raizA]++;
+        }
+        numConjuntos--;
+        return true;
     }
 
     /**
@@ -77,7 +99,7 @@ public class UnionFind {
      * @return {@code true} si están en el mismo conjunto
      */
     public boolean mismoConjunto(int a, int b) {
-        throw new UnsupportedOperationException("TODO: Javier Reynoso (Integrante A)");
+        return encontrar(a) == encontrar(b);
     }
 
     /** @return número de conjuntos disjuntos actuales */

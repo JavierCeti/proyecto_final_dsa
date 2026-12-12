@@ -1,5 +1,9 @@
 package mx.edu.eda.proyecto.voraces;
 
+import java.util.ArrayList;
+import java.util.Collections;
+
+import mx.edu.eda.proyecto.modelo.Arista;
 import mx.edu.eda.proyecto.modelo.Grafo;
 
 /**
@@ -33,6 +37,21 @@ public class Kruskal {
      * @return árbol (o bosque) de expansión mínima
      */
     public ResultadoArbol calcular(Grafo grafo) {
-        throw new UnsupportedOperationException("TODO: Javier Reynoso (Integrante A)");
+        long inicio = System.nanoTime();
+        ResultadoArbol resultado = new ResultadoArbol("Kruskal");
+        ArrayList<Arista> aristas = new ArrayList<>(grafo.getAristas()); // copia: no se toca el grafo
+        Collections.sort(aristas); // de menor a mayor peso (Arista es Comparable)
+        UnionFind conjuntos = new UnionFind(grafo.numNodos());
+        int necesarias = grafo.numNodos() - 1;
+        for (Arista arista : aristas) {
+            if (resultado.getAristas().size() == necesarias) {
+                break; // el árbol ya está completo
+            }
+            if (conjuntos.unir(arista.getOrigen(), arista.getDestino())) {
+                resultado.agregar(arista);
+            }
+        }
+        resultado.setTiempoNs(System.nanoTime() - inicio);
+        return resultado;
     }
 }
