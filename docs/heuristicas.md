@@ -55,7 +55,7 @@ Juntando las dos: |d(L, t) − d(L, n)| ≤ d(n, t) = h\*(n). Cada término es u
 
 **Nodos inalcanzables.** Si d(L, n) o d(L, t) es infinito, el término de ese landmark se omite. En el escenario A no ocurre, porque es conexo.
 
-**Comparación esperada.** ALT suele ser más ajustada que haversine en redes viales, porque "sabe" de las calles: haversine ignora que hay que rodear manzanas. Por eso esperamos menos nodos expandidos con ALT, a cambio del precálculo y de *k* × V números en memoria. Resultado medido: **[COMPLETAR CON RESULTADOS]** (ver `resultados/busquedas.csv`).
+**Comparación esperada.** ALT suele ser más ajustada que haversine en redes viales, porque "sabe" de las calles: haversine ignora que hay que rodear manzanas. Por eso esperamos menos nodos expandidos con ALT, a cambio del precálculo y de *k* × V números en memoria. Resultado medido (12 pares, ver `resultados/busquedas.csv`): en total, h = 0 expandió 20,095 nodos, haversine 4,401 y ALT 1,289. Haversine expande **4.6× menos** que h = 0, y ALT **3.4× menos que haversine** (15.6× menos que h = 0). Las tres variantes dieron el mismo costo en los 12 pares. El precálculo de ALT tomó 31.1 ms.
 
 ## 4. Verificación automática
 

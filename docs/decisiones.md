@@ -31,3 +31,11 @@ Cada decisión indica la fecha y su motivo.
 19. **Límite de DLS e IDS en los experimentos:** DLS se corre con L = d (la profundidad que da BFS, debe dar SOLUCION) y con L = d − 1 (debe dar CORTE). IDS, con profundidad máxima 3d. DFS, DLS e IDS tienen un límite configurable de 2,000,000 nodos expandidos (`--limite`); si lo rebasan, se registran como "no terminó" y no se repiten.
 20. **Pila grande:** `App` y `Experimento` corren en un hilo con pila de 512 MB (`new Thread(null, r, nombre, tamaño)`), para que el DFS recursivo no se desborde en el escenario A. Surefire usa `-Xss64m`.
 21. **Memoria:** se reporta la frontera máxima y los nodos generados (medida exacta), y además la diferencia de `Runtime.totalMemory() − freeMemory()` antes y después de una corrida, tras `System.gc()`. Esta última es **aproximada** (el GC puede correr en medio, y otros hilos asignan memoria) y puede salir 0.
+
+## 2026-12-11. Implementación y entrega
+
+22. **La memoria con `Runtime` no sirve para comparar.** Salió entre 598 y 614 KB para todos los algoritmos: es la granularidad con que la JVM reparte memoria a cada hilo (TLAB), no el consumo del algoritmo. Se conserva en el CSV (`memoria_aprox_bytes`), pero el análisis usa la frontera máxima y los nodos generados.
+23. **overpass-api.de sigue bloqueado** al momento de la entrega, así que `descargar.sh` sigue usando la instancia de maps.mail.ru.
+24. **Mapas en PNG (`scripts/mapas.py`).** Además de los GeoJSON (para geojson.io), dibujamos las rutas, componentes y el MST sobre la red de OSM con matplotlib, para incluirlos en el reporte sin depender de un servicio externo.
+25. **Ningún experimento llegó al límite de 2,000,000 expansiones.** El máximo fue 409,349 (IDS en el par 12).
+26. **Entrega en la rama `entrega-final`**, para revisarla antes de unirla a `main` y etiquetar `v1.0`.
