@@ -1,5 +1,6 @@
 package mx.edu.eda.proyecto.busqueda;
 
+import mx.edu.eda.proyecto.modelo.Arista;
 import mx.edu.eda.proyecto.modelo.Grafo;
 
 /**
@@ -27,6 +28,14 @@ import mx.edu.eda.proyecto.modelo.Grafo;
 public class DLS extends BusquedaBase {
 
     private final int limite;
+
+    // Estado de la búsqueda en curso
+    private int[] mejorProfundidad;
+    private int[] padre;
+    private boolean hubeCorte;
+    private long expandidos;
+    private long generados;
+    private int fronteraMaxima;
 
     /**
      * @param limite profundidad máxima L en aristas (L ≥ 0)
@@ -82,6 +91,72 @@ public class DLS extends BusquedaBase {
      */
     @Override
     public ResultadoBusqueda buscar(Grafo grafo, int origen, int destino) {
-        throw new UnsupportedOperationException("TODO: Javier Reynoso (Integrante A)");
+        validar(grafo, origen, destino);
+        ResultadoBusqueda resultado = new ResultadoBusqueda(nombre());
+        long inicio = System.nanoTime();
+
+        int n = grafo.numNodos();
+        mejorProfundidad = new int[n];
+        padre = new int[n];
+        for (int i = 0; i < n; i++) {
+            mejorProfundidad[i] = -1;
+            padre[i] = -1;
+        }
+        hubeCorte = false;
+        expandidos = 0;
+        generados = 1;
+        fronteraMaxima = 0;
+        mejorProfundidad[origen] = 0;
+
+        boolean encontrado = recursivo(grafo, origen, destino, 0, resultado);
+        if (encontrado) {
+            resultado.setEstado(EstadoDLS.SOLUCION);
+            resultado.fijarCamino(grafo, BFS.reconstruir(padre, destino));
+        } else if (hubeCorte || !resultado.isTerminado()) {
+            resultado.setEstado(EstadoDLS.CORTE);
+        } else {
+            resultado.setEstado(EstadoDLS.FALLO);
+        }
+        resultado.setNodosExpandidos(expandidos);
+        resultado.setNodosGenerados(generados);
+        resultado.setFronteraMaxima(fronteraMaxima);
+        resultado.setTiempoNs(System.nanoTime() - inicio);
+        return resultado;
+    }
+
+    /**
+     * Paso recursivo de DLS.
+     *
+     * @return {@code true} si encontró el destino
+     */
+    private boolean recursivo(Grafo grafo, int u, int destino, int profundidad, ResultadoBusqueda resultado) {
+        fronteraMaxima = Math.max(fronteraMaxima, profundidad + 1);
+        if (u == destino) {
+            return true; // la meta se revisa ANTES que el límite
+        }
+        if (profundidad == limite) {
+            hubeCorte = true;
+            return false;
+        }
+        expandidos++;
+        if (excedeLimite(expandidos)) {
+            resultado.setTerminado(false);
+            return false;
+        }
+        for (Arista arista : grafo.vecinos(u)) {
+            int v = arista.getDestino();
+            if (mejorProfundidad[v] == -1 || profundidad + 1 < mejorProfundidad[v]) {
+                mejorProfundidad[v] = profundidad + 1;
+                padre[v] = u;
+                generados++;
+                if (recursivo(grafo, v, destino, profundidad + 1, resultado)) {
+                    return true;
+                }
+                if (!resultado.isTerminado()) {
+                    return false;
+                }
+            }
+        }
+        return false;
     }
 }
