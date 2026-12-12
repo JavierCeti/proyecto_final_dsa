@@ -1,0 +1,12 @@
+consulta,algoritmo,parametro,resultado,tiempo_mediana_ns,repeticiones
+alcanzables desde GDL-001,BFS,k=0,1,5235,30
+alcanzables desde GDL-001,BFS,k=1,7,6251,30
+alcanzables desde GDL-001,BFS,k=2,20,10826,30
+alcanzables desde GDL-001,BFS,k=3,41,40386,30
+alcanzables desde GDL-001,BFS,k=4,66,11025,30
+alcanzables desde GDL-001,BFS,k=5,94,29978,30
+alcanzables desde GDL-001,BFS,k=6,129,22530,30
+alcanzables desde GDL-001,BFS,k=7,163,37453,30
+alcanzables desde GDL-001,BFS,k=8,195,37029,30
+componentes,DFS-recursivo,R=500,6,89114,30
+componentes,DFS-iterativo,R=500,6,229639,30
