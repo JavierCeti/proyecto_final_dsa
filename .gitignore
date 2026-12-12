@@ -20,6 +20,7 @@ __pycache__/
 
 # Especificación del docente (no se redistribuye)
 *.pdf
+!docs/reporte.pdf
 
 # Mediciones intermedias de la JVM
 hs_err_pid*
